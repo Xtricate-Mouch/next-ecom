@@ -1,103 +1,78 @@
-import Image from "next/image";
+"use client";
+import Link from "next/link";
+import { motion } from "framer-motion";
 
-export default function Home() {
+export default function HomePage() {
+  const cards = ["Frontend", "Backend", "Full Stack"];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-100 to-white text-gray-800">
+      {/* HERO */}
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="text-center py-20"
+      >
+        <h1 className="text-5xl font-extrabold mb-4 text-blue-700">
+          สวัสดีครับ ผมคือ Mouch 👋
+        </h1>
+        <p className="text-lg mb-8 max-w-2xl mx-auto">
+          นักพัฒนาเว็บผู้ชื่นชอบการเรียนรู้เทคโนโลยีใหม่ ๆ
+          และสร้างเว็บไซต์ที่ใช้งานง่ายด้วย Next.js + TailwindCSS
+        </p>
+        <Link
+          href="/about"
+          className="bg-blue-600 text-white px-6 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-all"
+        >
+          รู้จักผมเพิ่มเติม
+        </Link>
+      </motion.section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      {/* CARDS */}
+      <motion.section
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.3 }}
+        viewport={{ once: true }}
+        className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full px-6 py-12"
+      >
+        {cards.map((title, index) => (
+          <motion.div
+            key={index}
+            className="bg-white shadow-md rounded-lg p-6 text-center cursor-pointer"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 * index }}
+            whileHover={{
+              scale: 1.05,
+              rotate: 1,
+              boxShadow: "0px 8px 20px rgba(0,0,0,0.15)",
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+            <h3 className="text-2xl font-bold mb-3 text-blue-600">{title}</h3>
+            <p className="text-gray-600 mb-4">
+              {title === "Frontend"
+                ? "พัฒนาเว็บที่ตอบสนองได้ดีด้วย React, Next.js และ TailwindCSS"
+                : title === "Backend"
+                ? "เขียน API และระบบจัดการข้อมูลด้วย Node.js และ Express"
+                : "รวมทั้งสองด้านเข้าด้วยกัน สร้างเว็บที่สมบูรณ์พร้อมใช้งาน"}
+            </p>
+
+            {/* ปุ่ม */}
+            <motion.button
+              className="bg-blue-500 text-white px-4 py-2 rounded-md"
+              whileHover={{
+                scale: 1.1,
+                backgroundColor: "#2563eb",
+              }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
+              ดูรายละเอียด
+            </motion.button>
+          </motion.div>
+        ))}
+      </motion.section>
     </div>
   );
 }
